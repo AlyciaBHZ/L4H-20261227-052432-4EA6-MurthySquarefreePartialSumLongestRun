@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)",
+      "id": "start",
+      "lean_fragment": "| 0 => []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive integer",
+      "id": "minimum",
+      "lean_fragment": "sInf {k : ℕ | 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not already in the sequence",
+      "id": "unused",
+      "lean_fragment": "k ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every partial sum is squarefree",
+      "id": "sum",
+      "lean_fragment": "Squarefree (xs.sum + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in the sequence",
+      "id": "update",
+      "lean_fragment": "murthyNext xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is",
+      "id": "term",
+      "lean_fragment": "murthyNext (murthyPrefix n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "string of consecutive numbers",
+      "id": "length",
+      "lean_fragment": "∃ i : ℕ, ∀ j : ℕ, j < l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive numbers",
+      "id": "steps",
+      "lean_fragment": "murthyTerm (i + j) = murthyTerm i + j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "longest string",
+      "id": "maximum",
+      "lean_fragment": "IsGreatest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is 6",
+      "id": "six",
+      "lean_fragment": "} 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-26624fdbd269e7bd41f79524b37991860e796a7d",
+  "reading": {
+    "en": {
+      "contribution": "Check the claimed maximum over all starting positions, reading consecutive numbers in increasing order.",
+      "credit": "Amarnath Murthy stated this maximum in the original entry in 2003 without specifying direction. The reading here uses increasing order, as in the example Franklin T. Adams-Watters gave for another entry by Murthy and Meenakshi Srikanth.",
+      "motivation": "The first six terms rise by one at every step. The next term jumps past seven. Can a longer run ever appear later?",
+      "statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, the greatest length of a consecutive increasing run is $6$. A run of length $\\ell$ starts at an index $i\\ge0$ and satisfies $a(i+j)=a(i)+j$ for every integer $0\\le j<\\ell$.",
+      "title": "The longest run of consecutive integers in Murthy’s sequence with squarefree partial sums"
+    },
+    "zh": {
+      "contribution": "按相邻两项依次加一理解连续整数，核对所有起点上的最大长度。",
+      "credit": "Amarnath Murthy 在 2003 年的原条目中写下这一最大值，未明说方向。这里按递增顺序理解，参照 Franklin T. Adams-Watters 在 Murthy 和 Meenakshi Srikanth 合作的另一条目中所举的例子。",
+      "motivation": "开头六项每次递增一，下一项却跳过了七。后面可能出现更长的连续串吗？",
+      "statement": "Murthy 每步选使部分和无平方因子的最小未用正整数。所得数列中，递增连续整数串的最大长度为 $6$。长度为 $\\ell$ 的串从某个下标 $i\\ge0$ 开始，对每个整数 $0\\le j<\\ell$ 都有 $a(i+j)=a(i)+j$。",
+      "title": "Murthy 的部分和无平方因子数列中最长的连续整数串"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-052432-4EA6-MurthySquarefreePartialSumLongestRun",
+  "review_scope": {
+    "boundary_cases": "The starting index may be zero. Count terms rather than gaps. Length zero is harmless. The source does not specify direction. Here consecutive means successive positions whose values rise by one.",
+    "correspondence": {
+      "conclusion": "Some six consecutive positions rise by one at every step and no longer block does so anywhere.",
+      "correspondence": "The empty list has sum zero. One is squarefree and is the first choice. At each step, choose a prime above the previous sum plus the maximum of the previous terms, using zero for an empty maximum. Subtracting the sum yields a positive unused candidate with prime new total. The infimum thus selects the least admissible number. The prefix at each length retains all earlier entries. Prepending leaves the tests of membership and sum unchanged by the reversed order. Every previous partial sum is fixed when the new term is added. The set collects all lengths that can be attained at some start. Equality for every offset in the block gives the increasing reading. Greatest membership asserts attainment as well as the global upper bound.",
+      "definitions": "Indices begin at zero. Values are positive integers. A list stores the previous terms in reverse order. The squarefree condition applies to the sum including the candidate. There is no monotonicity requirement.",
+      "hypotheses": "Call a positive integer squarefree if no $d^2$ with integer $d\\ge 2$ divides it. For each $n=0,1,2,\\ldots$ put\n$$s_n=\\sum_{0\\le i<n}a(i),\\qquad s_0=0.$$\nTake $a(n)$ to be the least positive integer $k$ absent from $a(0),\\ldots,a(n-1)$ for which $s_n+k$ is squarefree. Thus $a(0)=1$. Only the new partial sum needs to be tested. A prime larger than $s_n$ plus the largest previous term gives an eligible choice by subtracting $s_n$, with the previous maximum taken as zero for an empty list.",
+      "reviewer": "site-review-wWqtFds1qT8ysx9eWApLRLElkDsn8UZmFLkEMwH9kIE",
+      "scope": "The starting index may be zero. Count terms rather than gaps. Length zero is harmless. The source does not specify direction. Here consecutive means successive positions whose values rise by one.",
+      "source_statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, the greatest length of a consecutive increasing run is $6$. A run of length $\\ell$ starts at an index $i\\ge0$ and satisfies $a(i+j)=a(i)+j$ for every integer $0\\le j<\\ell$."
+    },
+    "dependencies": "Natural numbers, finite lists, addition, membership, recursion, squarefree numbers, existence of arbitrarily large primes, infimum of a nonempty set of natural numbers and greatest elements.",
+    "domains": "Indices begin at zero. Values are positive integers. A list stores the previous terms in reverse order. The squarefree condition applies to the sum including the candidate. There is no monotonicity requirement.",
+    "nonvacuity": "The initial six terms form such a block. The next term is eight. Every later possible start is still in scope.",
+    "preparer": "site-publication-26624fdbd269e7bd41f79524b37991860e796a7d",
+    "reviewer": "site-review-wWqtFds1qT8ysx9eWApLRLElkDsn8UZmFLkEMwH9kIE",
+    "source_sha256": "54c7c3a56eca6d3ba19d6a439434d4ba16c9abe5c7a5346770ab9fbf3bbd8443",
+    "target_digest": "4e65e1d42418f1c48bbe1876bcfcd1d899b9fe8c9a37b4fa63211ba5ac4682c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "Amarnath Murthy, OEIS A084693, revision thirteen, lines five through seven, longest string assertion for the same sequence.",
+    "path": "README.md",
+    "prior_credit": "Amarnath Murthy stated this maximum in the original entry in 2003 without specifying direction. The reading here uses increasing order, as in the example Franklin T. Adams-Watters gave for another entry by Murthy and Meenakshi Srikanth.",
+    "revision": "26624fdbd269e7bd41f79524b37991860e796a7d",
+    "sha256": "54c7c3a56eca6d3ba19d6a439434d4ba16c9abe5c7a5346770ab9fbf3bbd8443"
+  },
+  "source_digest": "54c7c3a56eca6d3ba19d6a439434d4ba16c9abe5c7a5346770ab9fbf3bbd8443",
+  "sources": {
+    "README.md": {
+      "sha256": "54c7c3a56eca6d3ba19d6a439434d4ba16c9abe5c7a5346770ab9fbf3bbd8443"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Squarefree\nimport Mathlib.Order.Lattice.Nat\n\nnoncomputable def murthyNext (xs : List ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ k ∉ xs ∧ Squarefree (xs.sum + k)}\n\nnoncomputable def murthyPrefix : ℕ → List ℕ\n  | 0 => []\n  | n + 1 =>\n    let xs := murthyPrefix n\n    murthyNext xs :: xs\n\nnoncomputable def murthyTerm (n : ℕ) : ℕ :=\n  murthyNext (murthyPrefix n)\n\ndef wishpool_target_prop : Prop :=\n  IsGreatest {l : ℕ | ∃ i : ℕ, ∀ j : ℕ, j < l →\n    murthyTerm (i + j) = murthyTerm i + j} 6\n",
+    "state": "preparing",
+    "target_digest": "4e65e1d42418f1c48bbe1876bcfcd1d899b9fe8c9a37b4fa63211ba5ac4682c3"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty state has length zero. The state after the first update contains precisely one.",
+      "clause": "start",
+      "conclusion": "The first admissible term is one because one is squarefree and it is the least positive natural.",
+      "definitions": "The prefix begins with the empty list at index zero and stores the selected values in reverse chronological order.",
+      "dependencies": "The recursion on the natural index and the empty-list sum determine the needed initial state.",
+      "hypotheses": "At index zero no positive integer has been used and the sum of previous terms is zero.",
+      "nonvacuity": "The first transition is realized by choosing one in the empty state, as in the printed data.",
+      "quantifiers": "For each natural index, the state is taken immediately before the choice at that index.",
+      "scope_and_credit": "Line twelve fixes the zero offset. Line two begins with one and line five supplies the rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the initial empty state the least member is one. Once seven is inadmissible after six choices, eight is the next least unused admissible value.",
+      "clause": "minimum",
+      "conclusion": "The selected value is admissible and is no greater than any other admissible value at the same step.",
+      "definitions": "The natural infimum of the admissible set is its least element when the set is nonempty.",
+      "dependencies": "The pinned Mathlib results Nat.sInf_mem and Nat.sInf_le apply to this nonempty set of naturals.",
+      "hypotheses": "The explicit lower bound of one excludes zero and corresponds to the original positive-integer domain.",
+      "nonvacuity": "For any finite prefix choose a prime above the prefix sum plus its maximum, and subtract the prefix sum.",
+      "quantifiers": "At each index the candidate variable runs over the positive naturals satisfying the other two tests.",
+      "scope_and_credit": "Line five specifies smallest positive integer. The large prime argument ensures the rule can continue indefinitely.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero membership is false for every candidate. At index one the chosen value one is excluded.",
+      "clause": "unused",
+      "conclusion": "The selected list entries are pairwise distinct by induction on the number of updates.",
+      "definitions": "The list stores exactly the terms with smaller indices. Reversal preserves membership.",
+      "dependencies": "The recursive update adds only the newly selected value and preserves the previous list as its tail.",
+      "hypotheses": "No previous term can be selected again, even when adding that term would give a squarefree sum.",
+      "nonvacuity": "An integer greater than the largest list entry is absent regardless of how the previous terms were ordered.",
+      "quantifiers": "The nonmembership condition is tested against every entry in the finite state for that index.",
+      "scope_and_credit": "Line five says the chosen integer is not already in the sequence, meaning the earlier terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One passes the initial test. The sum twenty-eight fails because it is divisible by four.",
+      "clause": "sum",
+      "conclusion": "The single new prefix has exactly the prefix sum plus the candidate and must be squarefree.",
+      "definitions": "Mathlib squarefree for a positive natural excludes divisibility by the square of any integer at least two.",
+      "dependencies": "Reversing the list preserves its natural sum. The pinned Mathlib squarefree definition on naturals yields the divisibility test.",
+      "hypotheses": "All prefixes that existed before the append remain squarefree by the induction invariant.",
+      "nonvacuity": "A sufficiently large prime as new total always satisfies the squarefree condition for a suitable candidate.",
+      "quantifiers": "At each step the new sum is the sum of the entire preceding finite state plus the candidate.",
+      "scope_and_credit": "Line five requires every partial sum to be squarefree. The one-step test gives that condition by induction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first update the old state is empty. At the second update only one previous value needs to be excluded.",
+      "clause": "update",
+      "conclusion": "The new state represents one more term and its list sum is the previous sum plus the chosen term.",
+      "definitions": "The latest value is consed onto the reversed prefix. The source sequence order is given by successive choices.",
+      "dependencies": "List cons preserves earlier entries. List sum and membership do not depend on which end is used for insertion.",
+      "hypotheses": "The update uses the constructed least admissible term for the old state and retains every old value.",
+      "nonvacuity": "Since candidates exist at every step, the recursion genuinely extends the prefix at every natural index.",
+      "quantifiers": "For each natural index the successor state adds exactly one selected value to the previous state.",
+      "scope_and_credit": "Line five gives repeated least-unused selection. Line nine implements append in chronological order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the term is one. The next index uses a state in which one is already present.",
+      "clause": "term",
+      "conclusion": "At index n the output is the chronological term a of n, even though the stored prefix is reversed.",
+      "definitions": "The term at an index is the next admissible value computed from the prefix before that index.",
+      "dependencies": "The term uses the same next-value definition as the prefix recursion, so the two transitions coincide.",
+      "hypotheses": "The prefix before index n contains exactly n choices by its recursive definition.",
+      "nonvacuity": "The repeated rule gives a uniquely determined value at each index by the least-element characterization.",
+      "quantifiers": "The output function assigns a natural value to every natural index starting at zero.",
+      "scope_and_credit": "Lines two and five give initial values and the defining rule. Line twelve gives the zero offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is vacuous and length one holds at every start. Neither changes the maximum of a set containing six.",
+      "clause": "length",
+      "conclusion": "A positive length records the number of terms included, so exactly six positions are checked at length six.",
+      "definitions": "Membership in the length set expresses a contiguous run of indices starting at that chosen position.",
+      "dependencies": "Natural indexing and ordinary order give exactly the positions from zero through length minus one relative to the start.",
+      "hypotheses": "A single starting position must work for every offset below the length.",
+      "nonvacuity": "The first six terms supply a concrete positive member of the proposed set of run lengths.",
+      "quantifiers": "A proposed natural length is supported by some starting index, with every smaller natural offset checked.",
+      "scope_and_credit": "Line seven speaks of a longest string. The submission discloses the increasing and contiguous reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the sole equality holds automatically. At length two the second term is one larger than the first.",
+      "clause": "steps",
+      "conclusion": "Consecutive positions in the block increase by exactly one, and adjacent increments of one imply the displayed formula by induction.",
+      "definitions": "The term at the offset must equal the starting value plus that offset, starting with equality at offset zero.",
+      "dependencies": "Ordinary natural addition and the fixed term function make this an exact order-sensitive relation.",
+      "hypotheses": "Only offsets within the chosen block are compared, so values outside the block impose no condition.",
+      "nonvacuity": "The starting terms one through six realize these increments. An unordered interpretation fails against the first fourteen terms.",
+      "quantifiers": "Every natural offset smaller than the length is checked at the same chosen starting position.",
+      "scope_and_credit": "Line seven leaves direction implicit. Adams-Watters gives an increasing example in the separate A084760 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exclusion of length seven excludes all longer lengths by restricting such a run to its first seven terms.",
+      "clause": "maximum",
+      "conclusion": "The statement needs an attaining run and excludes runs of seven or more at every permitted start.",
+      "definitions": "Mathlib IsGreatest combines membership with being at least every other member under the natural order.",
+      "dependencies": "The upper bound uses divisibility by four among seven new prefix sums and the recurrence's squarefree invariant.",
+      "hypotheses": "The same set of attainable contiguous increasing run lengths is used for both membership and the upper bound.",
+      "nonvacuity": "The six terms beginning at index zero attain the proposed value, so this is a genuine greatest element.",
+      "quantifiers": "The target requires the value six to belong to the set and bounds every member of the set by six.",
+      "scope_and_credit": "Line seven asserts a maximum, without supplying a proof. The Lean target preserves both parts of the assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first six running totals are one, three, six, ten, fifteen and twenty-one. All six are squarefree.",
+      "clause": "six",
+      "conclusion": "The greedy rule starts with one through six. Every purported block of seven has a new partial sum divisible by four.",
+      "definitions": "It counts the number of positions in the run, including the starting position.",
+      "dependencies": "The separate Lean modular lemma covers arbitrary initial sum and starting value. The recurrence link is justified by the prefix invariant.",
+      "hypotheses": "The value applies to the same least unused choices with squarefree partial sums as defined in line five.",
+      "nonvacuity": "Starting values modulo four and the offsets from seven consecutive increasing integers exhaust all possible residue classes.",
+      "quantifiers": "The numeral six is fixed in the greatest-element assertion rather than quantified over or supplied as a premise.",
+      "scope_and_credit": "Line seven credits the asserted value to Murthy. The independent residue calculation supplies a check rather than implying the source has a proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44311c2c656bc4521b7951c79219b20055c9f8268dcb7eb313f316fe8924d1db",
+  "repository": "lean4human/L4H-20261227-052432-4EA6-MurthySquarefreePartialSumLongestRun",
+  "reviewer_operation": "site-review-wWqtFds1qT8ysx9eWApLRLElkDsn8UZmFLkEMwH9kIE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first six clauses check the chronological greedy sequence despite the reversed internal list. The last four account for existential starting position, every offset, the increasing-by-one reading, attainment and the upper bound. Six is attained at the initial prefix. Every seven-step candidate violates the squarefree condition by the residue argument. Both digests match, and the local modular calculation was checked separately in Lean.",
+  "source_digest": "54c7c3a56eca6d3ba19d6a439434d4ba16c9abe5c7a5346770ab9fbf3bbd8443",
+  "target_id": "proposition"
+}
