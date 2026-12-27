@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-052432-4EA6-MurthySquarefreePartialSumLongestRun",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4e65e1d42418f1c48bbe1876bcfcd1d899b9fe8c9a37b4fa63211ba5ac4682c3",
+      "source": {
+        "revision": "26624fdbd269e7bd41f79524b37991860e796a7d",
+        "path": "README.md",
+        "sha256": "54c7c3a56eca6d3ba19d6a439434d4ba16c9abe5c7a5346770ab9fbf3bbd8443",
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "Amarnath Murthy, OEIS A084693, revision thirteen, lines five through seven, longest string assertion for the same sequence.",
+        "prior_credit": "Amarnath Murthy stated this maximum in the original entry in 2003 without specifying direction. The reading here uses increasing order, as in the example Franklin T. Adams-Watters gave for another entry by Murthy and Meenakshi Srikanth."
+      },
+      "reading": {
+        "en": {
+          "statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, the greatest length of a consecutive increasing run is $6$. A run of length $\\ell$ starts at an index $i\\ge0$ and satisfies $a(i+j)=a(i)+j$ for every integer $0\\le j<\\ell$.",
+          "title": "The longest run of consecutive integers in Murthy’s sequence with squarefree partial sums",
+          "value": "Check the claimed maximum over all starting positions, reading consecutive numbers in increasing order."
+        },
+        "zh": {
+          "statement": "Murthy 每步选使部分和无平方因子的最小未用正整数。所得数列中，递增连续整数串的最大长度为 $6$。长度为 $\\ell$ 的串从某个下标 $i\\ge0$ 开始，对每个整数 $0\\le j<\\ell$ 都有 $a(i+j)=a(i)+j$。",
+          "title": "Murthy 的部分和无平方因子数列中最长的连续整数串",
+          "value": "按相邻两项依次加一理解连续整数，核对所有起点上的最大长度。"
+        }
+      }
+    }
+  }
 }
